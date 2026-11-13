@@ -1,0 +1,97 @@
+# Slideshows
+
+## Starting a slideshow
+
+Press **PLAY** on a tile in the tile screen:
+
+| Cursor on | What happens |
+|---|---|
+| A picture or a video | The slideshow starts at that entry and goes on through the rest of the folder or playlist |
+| A folder or a playlist | The folder or playlist opens and its slideshow starts at the first picture or video |
+| The parent folder tile or a song | The slideshow starts at the next picture or video |
+
+If the list contains no picture and no video but songs, **PLAY** opens the [music player](Music-Player) instead.
+
+The slideshow shows the pictures of the list in the order of the tiles. Folders inside the list are not entered: the
+slideshow runs through what the tile screen shows. To run through several folders, put them in a
+[playlist](Playlists).
+
+## While it runs
+
+The screen shows only the picture, over the whole screen, with the colour set in *Picture background color* behind
+pictures that do not fill it. A new picture appears every *Slideshow duration* (5 seconds by default, 3 to 30); the
+transition takes part of that time.
+
+| Key | Action |
+|---|---|
+| **PLAY** or **GREEN** | Pause or start again |
+| **RIGHT** / **LEFT** (**NEXT** / **PREVIOUS**) | Next / previous picture at once |
+| **STOP** | Pause (or stop a video and go on) |
+| **OK** | Show or hide the window |
+| **EXIT** or **RED** | Leave |
+
+When the last picture has been shown, the slideshow ends with the message *End of slideshow* and stays on the last
+picture, unless *Slideshow endless loop* is on: then it starts again at the first one.
+
+![Slideshow with the window shown](mdc3.jpg)
+
+With **OK** the window appears (screenshot above): the header shows which picture it is (`3/8 - name`), the footer shows
+the keys for leaving, starting the slideshow, rotating and changing the transition, and the picture becomes a little
+smaller. **OK** again hides it.
+
+## Looking at single pictures
+
+**OK** on a picture in the tile screen opens it in the same screen, but without a running slideshow. Step through the
+pictures with **LEFT** / **RIGHT**, rotate with **YELLOW**, press **INFO** for the camera data, **GREEN** or **PLAY**
+to start the slideshow from here, **EXIT** to go back to the tiles.
+
+## Transitions
+
+The transition between two pictures is chosen in the settings (*Slideshow animation*) and can be changed during the
+slideshow with the **BLUE** key: every press selects the next one and shows its name for a moment. The transitions are
+played by PicAniCockpit. The choice is remembered.
+
+| Transition | Looks like |
+|---|---|
+| Cross-dissolve (the default) | The old picture fades into the new one |
+| Fade to black, Fade to white | The old picture fades to a colour, then the new one fades in |
+| Push | The new picture pushes the old one out; the direction follows the way you navigate |
+| Zoom in | The new picture grows from the centre over the old one |
+| Zoom out | The old picture shrinks to the centre and reveals the new one |
+| Barn doors, Barn doors vertical | The old picture splits in two halves that slide apart |
+| Wipe, Wipe diagonal | The new picture is wiped in with a soft edge |
+| Iris | The new picture opens like an iris |
+| Blinds, Blinds horizontal | The new picture opens in slats |
+| Checkerboard, Dice | The new picture appears in squares |
+| Windmill | The new picture appears in turning blades |
+| Luma fade | The new picture appears where it is darkest first |
+| Light leak | A warm, translucent flash around the cut, like a burnt film |
+| random (new effects) | One of the effects above, never the same one twice in a row |
+| No transition (cut) | The next picture is simply shown |
+
+*Transition duration* (0.6 to 2.0 seconds, 1.2 by default) sets how long it takes. *Transition quality* (low, normal,
+high) trades looks against memory and preparation time: a box that runs out of memory in a long slideshow with large
+pictures should use *low*.
+
+### Ken Burns effect
+
+With *Ken Burns effect* on (off by default) every picture slowly zooms in while it is shown, by about ten percent,
+and the zoom ends when the next transition begins. It works together with every transition.
+
+Without PicAniCockpit installed there are no transitions and no zoom; the pictures are cut in.
+
+## Rotating a picture
+
+**YELLOW** turns the picture 90 degrees clockwise each time you press it; four presses are back at the start. The
+picture is rotated immediately. See [Pictures](Pictures#rotating-pictures) for what is written to the file.
+
+## Videos in a slideshow
+
+A list can contain videos between the pictures. A video is played full screen with its own sound, and the slideshow
+goes on with the next entry when it is over. **STOP** ends a video early. If a video does not start, MediaCockpit tries
+once more after about eight seconds and then goes on with the next slide.
+
+## Background music
+
+Songs that are in the same list play as background music while the pictures run; see [Music Player](Music-Player).
+While a video plays, the music is paused, and it goes on in the same song at the same place afterwards.

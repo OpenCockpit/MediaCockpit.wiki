@@ -1,0 +1,105 @@
+# User Guide
+
+This page describes the tile screen, the main screen of MediaCockpit. Every key is also listed on
+[Keys and Buttons](Keys-and-Buttons), and the help screen of Enigma2 (**HELP**) shows the current keys inside the plugin.
+
+## The screen
+
+![Folders](mdc1.jpg)
+
+- **Header.** The title *MediaCockpit*, then where you are: the page (`Seite: 1/1` = page 1 of 1) and the folder or
+  playlist that is shown. The clock is on the right.
+- **Tiles.** Five columns and three rows, 15 tiles per page in the standard skin. The tile with the cursor is a little
+  larger and has a frame.
+- **Footer.** The coloured keys with what they do right now, and on the right the other keys that work on this screen
+  (**PLAY**, the key left of it for the parent folder, **INFO**, **HELP**, **MENU**, **0**).
+
+### The tiles
+
+| Tile | Looks like | **OK** | **PLAY** |
+|---|---|---|---|
+| **Parent folder** (`..`) | Arrow | Go up one folder | Start a slideshow at the next picture or video |
+| **Folder** | Folder icon and name | Open the folder | Open the folder and start its slideshow |
+| **Playlist** (`.m3u`) | Document icon and name | Open the playlist | Open the playlist and start its slideshow |
+| **Picture** | Thumbnail | Show the picture, see [Slideshows](Slideshows#looking-at-single-pictures) | Start a slideshow at this picture |
+| **Video** | Film icon and name (a thumbnail if there is one) | Play the video, see [Movies](Movies) | Start a slideshow at this video |
+| **Song** | Loudspeaker icon and name | Open the [music player](Music-Player) | Slideshow with background music, or the music player if there is nothing to show |
+
+![Pictures](mdc2.jpg)
+
+A playlist is shown like a folder (see [Playlists](Playlists)):
+
+![A playlist with pictures, videos and a song](mdc5.jpg)
+
+The parent folder tile can be switched off in the [settings](Settings) (*Show parent directory tile*). The key left
+of **PLAY** (**PREVIOUS**) goes up one folder in any case.
+
+## Moving around
+
+| Key | Action |
+|---|---|
+| **UP**, **DOWN**, **LEFT**, **RIGHT** | Move the cursor. Hold the key to keep moving |
+| **CHANNEL+** / **CHANNEL-** | Previous page / next page |
+| **0** | Back to the first tile |
+| **PREVIOUS** | Up one folder |
+| **OK** | Open the tile |
+| **EXIT** | Leave MediaCockpit |
+
+The plugin remembers the folder you were in when you leave it. The next start opens there, unless
+*Start with top level favorites* is on (it is on by default): then it starts with the list of your favorites.
+
+## Favorites, bookmarks and home
+
+The top level of MediaCockpit is the list of your **favorites**, also called bookmarks: the disks and folders that
+MediaCockpit knows about. They are shown as folder tiles.
+
+| Key | Action |
+|---|---|
+| **GREEN** (*Home*) | Go to the list of favorites |
+| **BLUE** (*Bookmarks*) | Add or remove favorites. A folder chooser opens |
+
+On the first run the favorites are the folders found in `/media` (`hdd`, `usb`, `mmc`, network mounts and so on).
+Only what is below a favorite is loaded into the cache and shown. When you attach another disk, add its folder as a
+favorite.
+
+## The context menu
+
+**MENU** opens a short list:
+
+| Entry | Does |
+|---|---|
+| *Load cache directory* | Same as **YELLOW**: reload the folder of the selected tile |
+| *Load cache bookmark* | Reload the whole favorite the selected tile belongs to, with everything below it |
+| *Show load progress* | Same as **8** |
+| *Setup* | The [settings](Settings) |
+| *About* | Version and licence |
+
+How loading works and why you need it is explained in [Cache and Loading](Cache-and-Loading).
+
+## Order of the tiles
+
+Folders come first, then playlists, then pictures, videos and songs together in one sort order. The order is chosen
+in the [settings](Settings) (*Sort*): by name (A to Z or Z to A, the default is A to Z) or by date. The date of a
+picture is the time it was taken (from the EXIF data, or the file date when it has none). Videos and songs have no
+date, so sorting by date only really orders the pictures. A playlist keeps the order of its file, it is never sorted.
+
+## Information about a tile
+
+**INFO** opens the information screen of the selected picture, video or song. For a picture it shows the camera data;
+see [Pictures](Pictures#the-information-screen). Inside the information screen **LEFT** and **RIGHT** show the
+previous and the next entry.
+
+## Deleting a file
+
+**RED** (*Delete file*) is shown when the cursor is on a file. It asks first: *Do you really want to delete the file?*
+
+- For a **picture**, the picture and its thumbnail and rotated copy are deleted.
+- For a **video, song or playlist**, **every file with the same name and any extension** is deleted: a recording
+  `Film.ts` goes together with `Film.ts.meta`, `Film.ts.cuts`, `Film.eit` and so on, and `Song.mp3` takes `Song.jpg`
+  with it. Look at the files in the folder before you delete if other files carry the same name.
+
+Folders cannot be deleted from MediaCockpit.
+
+## Leaving
+
+**EXIT** (or **POWER**) closes MediaCockpit, starts the channel you were watching again and remembers where you were.

@@ -1,0 +1,58 @@
+# Movies
+
+MediaCockpit lists the videos in your folders next to the pictures and songs, and plays them with the same player
+as MovieCockpit.
+
+## Playing a video
+
+**OK** on a video tile opens the player. **STOP**, **EXIT** or **POWER** stop the video and go back to the tile
+screen. The player shows the usual Enigma2 info bar, and the usual keys of the Enigma2 movie player work: pause,
+fast forward, rewind and so on.
+
+Which videos the box can play depends on the box and its image, not on MediaCockpit. MediaCockpit lists every file
+with a [video extension](Supported-Files) and hands it to Enigma2. If the box lacks the codec, Enigma2 says so, or the
+picture stays black.
+
+Videos inside a slideshow are played by the slideshow, not by this player; see [Slideshows](Slideshows#videos-in-a-slideshow).
+
+## Where the video starts
+
+Two settings decide where a video starts. They are shown when the setup level of the box is *intermediate* or higher
+(see [Settings](Settings)).
+
+| Setting | Effect |
+|---|---|
+| *Resume video at last position* | Off by default. When on, MediaCockpit asks whether to continue where you stopped the last time |
+| *Video start at* | *beginning* (the default), *first mark* (the first mark in the cut list of a recording, with the recording margin taken into account) or *event start* (the real start of the programme, skipping the margin before it) |
+
+*First mark* and *event start* make sense for recordings that were made by the box; other videos have no marks.
+
+## Smart jump
+
+**CHANNEL+** and **CHANNEL-** skip forward and backward. The step is not fixed: it gets shorter as you home in, for
+example on the end of a commercial break.
+
+| Press | Step |
+|---|---|
+| The first jump | 5 minutes |
+| Every time you **change direction** | The step gets shorter: 1 minute, then 30 seconds, then 15 seconds |
+| No key for 5 seconds | Everything starts again with 5 minutes |
+
+Jumps never go before the start of the file and never closer than 5 seconds to the end. The player is the same as in
+MovieCockpit, where the smart jump is described in more detail on its *Playback* page.
+
+## Thumbnails
+
+A video tile shows a film icon. If there is a picture called `name.thumbnail.jpg` next to the video, the tile
+shows that instead.
+
+To make one: select the video, press **INFO**, and press **BLUE** (*Thumbnail*) in the information screen. The box
+takes a frame half a second into the video, scales it to 320 pixels wide and saves it next to the video as
+`name.thumbnail.jpg`. This needs the `ffmpeg` package, which is installed with the plugin. While it works the **BLUE**
+key is hidden.
+
+You can also put your own picture there: any JPEG with that name will be used.
+
+## Dates
+
+*Movie date format* sets how the date is written in the information about a video.
