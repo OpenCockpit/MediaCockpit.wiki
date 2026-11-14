@@ -44,6 +44,25 @@ stays that way. Mirrored pictures are not handled.
 **Strange files `name.thumbnail.jpg` and `name.transformed.jpg` appear next to my pictures.**
 MediaCockpit made them; see [Pictures](Pictures#files-next-to-your-pictures).
 
+## Moving files
+
+**PREVIOUS / NEXT do nothing.**
+Only pictures, videos and songs of a folder can be moved. On a folder, the parent tile, a playlist or an unavailable
+tile nothing happens (in a playlist a message says that its entries cannot be moved). At the first or the last file a
+message says so.
+
+**The message "The order cannot be stored" appears.**
+MediaCockpit cannot write `.mediacockpit_order` into the folder: the disk is read-only, full, or a network share
+without write permission. The order stays as it was. Make the folder writable.
+
+**A file I renamed jumped to the end.**
+The order is stored by file name. A file that you rename outside MediaCockpit loses its place, and so does a file that
+you move into another folder. Move it back into place with **PREVIOUS** / **NEXT**.
+
+**The order differs from what I put in the file by hand.**
+MediaCockpit reads the order file when a folder is loaded into the cache. Load the folder with **YELLOW**. Lines that
+name files that do not exist are ignored, and a name that appears twice counts once.
+
 ## Slideshows
 
 **There are no transitions, the pictures just change.**
@@ -79,6 +98,15 @@ A song that cannot be played is tried once more and then skipped. If none can be
 
 **Some lines are missing in the setup screen.**
 Lines marked *intermediate* or *expert* are hidden at a lower setup level of the box. See [Settings](Settings).
+
+## Leaving
+
+**EXIT does not leave MediaCockpit.**
+That is intended: **EXIT** goes up one folder, and in the list of favorites it only shows a message. Press **RED** (or
+**POWER**) to leave. See [User Guide](User-Guide#leaving).
+
+**There is no key to delete a file.**
+Deleting is in the context menu: **MENU**, *Delete file*. See [User Guide](User-Guide#deleting-a-file).
 
 ## The log
 

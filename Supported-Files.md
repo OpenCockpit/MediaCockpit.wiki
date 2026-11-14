@@ -16,7 +16,7 @@ the same. It never looks into a file to find out what it is. A file with another
 - Everything else: for example `.webp`, `.heic` and raw camera formats as pictures, and `.mid` or `.ape` as music.
 - Disc images and DVD or Blu-ray indexes (`.iso`, `.img`, `.ifo`, `.bdmv`). MediaCockpit plays with the standard Enigma2
   movie player and does not use a DVD or Blu-ray player.
-- Files whose name starts with a dot.
+- Files whose name starts with a dot. That includes the order file `.mediacockpit_order` of a folder.
 - Files whose name ends in `.thumbnail` or `.transformed` before the extension (the files MediaCockpit makes itself, see
   [Pictures](Pictures#files-next-to-your-pictures)), and files whose name ends in `backdrop`.
 

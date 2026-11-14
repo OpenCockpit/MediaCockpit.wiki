@@ -2,7 +2,7 @@
 
 MediaCockpit does not read your disks when it shows a folder. It shows what it finds in its **cache**, a database
 file that knows every picture, video, song and playlist in your favorites: names, dates, the camera data of pictures
-and the thumbnails. That is why a folder opens at once, even on a disk that has to spin up or on a network share.
+and your own order of the files. That is why a folder opens at once, even on a disk that has to spin up or on a network share.
 
 The price is that the cache must be told when files change. This page explains when it learns about files by
 itself, and what you have to do otherwise.
@@ -36,8 +36,14 @@ added, renamed or removed outside MediaCockpit, for example by copying over the 
 | **YELLOW** (*Load cache directory*) | Reloads **one folder**: its entries are deleted from the cache and read again. It shows which folder it is and asks what to load: *This directory only* (the first choice), *This directory and all its subdirectories*, or *Cancel* |
 | **MENU**, *Load cache bookmark* | Reloads the **whole favorite** the selected tile belongs to, with everything below it. Asks first. This is the same as the first scan for that favorite |
 | Open a [playlist](Playlists) | The files of the playlist that are not in the cache yet are added, up to 50 at a time |
-| Delete a file with **RED** | The cache forgets the file |
+| Delete a file (**MENU**, *Delete file*) | The cache forgets the file |
+| Move a file with **PREVIOUS** / **NEXT** | The new order is written to `.mediacockpit_order` in the folder and stored in the cache at once, without reading the folder again |
 | Rotate a picture with **YELLOW** in the slideshow | The cache entry and the thumbnail are renewed |
+
+A load also reads the order file `.mediacockpit_order` of every folder it loads (see
+[User Guide](User-Guide#moving-files)) and stores the place of each file in the cache. If you edit the order file
+outside MediaCockpit, load the folder to make the change visible. A cache that was made by an older version gets the
+new column by itself; the places show up as the folders are loaded again.
 
 While a load runs, a progress screen shows the file that is being read. Folders you load are listed again when it is
 done.
@@ -69,9 +75,11 @@ back when the share is mounted again, without a new scan.
 ## Where the database is
 
 The cache is one file, `mediacockpit.db`, in the folder set as *Cache directory* (`/etc/enigma2` by default, which is
-on the flash memory of many boxes). It also holds the thumbnails, so it grows with the number of pictures; for a
-library of several thousand pictures plan for tens of megabytes. If the flash is small, point *Cache directory* at a
-disk. The change applies after the next restart of Enigma2, and the new place starts with a full first scan.
+on the flash memory of many boxes). It holds one row for every file, about 1.3 KB each, most of it the camera data of
+pictures: 20000 pictures need roughly 25 MB. The thumbnails are **not** in it, they are files next to the pictures (see
+[Pictures](Pictures#files-next-to-your-pictures)). One file is enough for a library of that size: a folder is found
+through an index, so opening a folder does not get slower with the number of pictures. If the flash is small, point
+*Cache directory* at a disk. The change applies after the next restart of Enigma2, and the new place starts with a full first scan.
 
 To rebuild the cache from nothing, leave MediaCockpit, delete `mediacockpit.db` and restart Enigma2: the first scan
 runs again. Your pictures, videos and music are not touched.

@@ -40,8 +40,8 @@ and have Windows or Unix line ends. A file that is listed twice appears only onc
 ## What is shown
 
 The playlist is opened like a folder (**OK** on it). Its entries appear in the order of the file; a playlist is never
-sorted. The first tile is the parent tile: **OK** on it, or the **PREVIOUS** key, goes back to the folder of the
-`.m3u` file with the cursor on it.
+sorted, and its entries cannot be moved with **PREVIOUS** / **NEXT**. The first tile is the parent tile: **OK** on it,
+or the **EXIT** or **TEXT** key, goes back to the folder of the `.m3u` file with the cursor on it.
 
 ![Inside a playlist: pictures, videos and a song](mdc5.jpg)
 
@@ -59,7 +59,7 @@ happens when
 2. the line is a **stream** address, or
 3. the path is a **folder**, not a file.
 
-On an unavailable tile **OK** shows the message *The file is not available.* **RED** (delete) is not offered, and the
+On an unavailable tile **OK** shows the message *The file is not available.* *Delete file* in the menu does nothing, and the
 slideshow and the music player skip it.
 
 ## Files that are not in the cache yet

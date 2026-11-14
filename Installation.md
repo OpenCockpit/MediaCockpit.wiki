@@ -48,5 +48,5 @@ MediaCockpit stops the channel you were watching while it is open. When you leav
 ## Removing
 
 Remove the package with the package manager. Your pictures, videos and music are not touched. The files that
-MediaCockpit made next to your pictures (see [Pictures](Pictures#files-next-to-your-pictures)) and the cache
-database (`mediacockpit.db`) stay. Delete them by hand if you want them gone.
+MediaCockpit made next to your pictures, including the order files `.mediacockpit_order` (see
+[Pictures](Pictures#files-next-to-your-pictures)), and the cache database (`mediacockpit.db`) stay. Delete them by hand if you want them gone.

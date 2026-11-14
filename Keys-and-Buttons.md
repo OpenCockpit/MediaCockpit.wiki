@@ -12,15 +12,16 @@ same information in one place, screen by screen.
 | **0** | Back to the first tile |
 | **OK** | Open the folder or playlist, show the picture, play the video or song (on an unavailable playlist entry: a message) |
 | **PLAY** | Start a slideshow (or the music player), see [User Guide](User-Guide#the-tiles) |
-| **PREVIOUS** (left of **PLAY**) | Up one folder |
+| **TEXT** | Up one folder |
+| **PREVIOUS** (left of **PLAY**) / **NEXT** (right of **PLAY**) | Move the selected file one place backward / forward in its folder, see [User Guide](User-Guide#moving-files) |
 | **INFO** | Information about the selected entry |
-| **MENU** | The context menu: load cache directory, load cache bookmark, load progress, setup, about |
-| **RED** | Delete the selected file (asks first) |
+| **MENU** | The context menu: load cache directory, load cache bookmark, load progress, delete file, setup, about |
+| **RED**, **POWER** | Leave MediaCockpit |
 | **GREEN** | Home: the list of your favorites |
 | **YELLOW** | Load a folder into the cache; asks whether to include its subdirectories |
 | **BLUE** | Edit the favorites (bookmarks) |
 | **8** | Show the load progress |
-| **EXIT**, **POWER** | Leave MediaCockpit |
+| **EXIT** | Up one folder, like **TEXT**. In the list of favorites a message says that **RED** leaves |
 
 ## Slideshow and picture viewer
 

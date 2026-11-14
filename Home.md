@@ -14,7 +14,9 @@ This wiki describes the current development state, which is newer than the last 
 colours of the tiles and of the picture background come from the skin instead of settings; playlists show a line they
 cannot use as an unavailable tile and add their files to the cache themselves; more picture formats (`.bmp`, `.gif`)
 and music formats are listed; the yellow key can load a folder with its subdirectories; and the date of a video follows
-the date style of the box.
+the date style of the box. Also new: the files of a folder can be put in your own order with **PREVIOUS** and **NEXT**,
+stored in a hidden file in the folder (*Manual sort*). **EXIT** goes up one folder now, only **RED** and **POWER**
+leave the plugin, and *Delete file* is in the **MENU**.
 
 ## What it does
 

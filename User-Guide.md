@@ -34,8 +34,7 @@ A playlist is shown like a folder (see [Playlists](Playlists)):
 
 A line of a playlist that does not point to a usable file appears as an *unavailable* tile.
 
-The parent folder tile can be switched off in the [settings](Settings) (*Show parent directory tile*). The key left
-of **PLAY** (**PREVIOUS**) goes up one folder in any case.
+The parent folder tile can be switched off in the [settings](Settings) (*Show parent directory tile*). The **EXIT** and **TEXT** keys go up one folder in any case.
 
 ## Moving around
 
@@ -44,9 +43,11 @@ of **PLAY** (**PREVIOUS**) goes up one folder in any case.
 | **UP**, **DOWN**, **LEFT**, **RIGHT** | Move the cursor. Hold the key to keep moving |
 | **CHANNEL+** / **CHANNEL-** | Previous page / next page |
 | **0** | Back to the first tile |
-| **PREVIOUS** | Up one folder |
+| **TEXT** | Up one folder |
+| **PREVIOUS** / **NEXT** | Move the selected file one place backward / forward, see [Moving files](#moving-files) |
 | **OK** | Open the tile |
-| **EXIT** | Leave MediaCockpit |
+| **EXIT** | Up one folder (the same as **TEXT**) |
+| **RED**, **POWER** | Leave MediaCockpit |
 
 The plugin remembers the folder you were in when you leave it. The next start opens there, unless
 *Start with top level favorites* is on (it is on by default): then it starts with the list of your favorites.
@@ -74,6 +75,7 @@ favorite.
 | *Load cache directory* | Same as **YELLOW**: reload a folder, with or without its subdirectories |
 | *Load cache bookmark* | Reload the whole favorite the selected tile belongs to, with everything below it |
 | *Show load progress* | Same as **8** |
+| *Delete file* | Delete the selected file, see [Deleting a file](#deleting-a-file) |
 | *Setup* | The [settings](Settings) |
 | *About* | Version and licence |
 
@@ -86,6 +88,28 @@ in the [settings](Settings) (*Sort*): by name (A to Z or Z to A, the default is 
 picture is the time it was taken (from the EXIF data, or the file date when it has none). Videos and songs have no
 date, so sorting by date only really orders the pictures. A playlist keeps the order of its file, it is never sorted.
 
+*Manual sort* is your own order, see [Moving files](#moving-files).
+
+## Moving files
+
+You can put the files of a folder in your own order. Select a picture, a video or a song and press **PREVIOUS** (left
+of **PLAY**) to move it one place backward, or **NEXT** (right of **PLAY**) to move it one place forward. The cursor
+stays on the file. Press the key once for every place.
+
+- The order is stored **in the folder**, in a small hidden text file `.mediacockpit_order` (one file name per line),
+  and in the cache. So it is still there when the cache is rebuilt, and it goes along when you copy the folder.
+- The **first move** switches *Sort* to *Manual sort* (a message tells you) and stores the order the files are shown
+  in at that moment, so nothing else changes place.
+- Files that are not in the order file, for example new ones, come after the others, sorted by date and name. Names of
+  files that no longer exist are ignored.
+- Only **files** can be moved: not folders, not the parent tile, not playlists and not unavailable tiles. The entries
+  of a **playlist** cannot be moved; edit the `.m3u` file instead (see [Playlists](Playlists)).
+- A slideshow, the music player and the left / right keys of the information screen follow the manual order.
+- If the folder cannot be written (a disk that is read-only or full), a message says so and the order stays as it was.
+- A file that you rename, or move to another folder, outside MediaCockpit loses its place and comes after the others.
+- If you change `.mediacockpit_order` yourself, on a PC for example, load the folder with **YELLOW** so that
+  MediaCockpit reads it (see [Cache and Loading](Cache-and-Loading)).
+
 ## Information about a tile
 
 **INFO** opens the information screen of the selected picture, video or song. For a picture it shows the camera data;
@@ -94,8 +118,8 @@ previous and the next entry.
 
 ## Deleting a file
 
-**RED** (*Delete file*) is shown when the cursor is on a file (not on a folder, and not on an unavailable tile of a
-playlist). It asks first: *Do you really want to delete the file?*
+**MENU** and *Delete file* delete the file under the cursor. It works on a file only (not on a folder, and not on an
+unavailable tile of a playlist). It asks first: *Do you really want to delete the file?*
 
 - For a **picture**, the picture and its thumbnail and rotated copy are deleted.
 - For a **video, song or playlist**, **every file with the same name and any extension** is deleted: a recording
@@ -106,4 +130,6 @@ Folders cannot be deleted from MediaCockpit.
 
 ## Leaving
 
-**EXIT** (or **POWER**) closes MediaCockpit, starts the channel you were watching again and remembers where you were.
+**RED** (or **POWER**) closes MediaCockpit, starts the channel you were watching again and remembers where you were. **EXIT** does
+not: it goes up one folder, and in the list of favorites it only shows a message that **RED** leaves. That way an
+**EXIT** that you press without thinking does not throw you out of the plugin.
