@@ -10,7 +10,7 @@ itself, and what you have to do otherwise.
 ## The most important rule
 
 **MediaCockpit only shows files that are in the cache.** A file you copied to the disk yesterday is not shown until
-its folder has been loaded. The same is true for the entries of a [playlist](Playlists).
+its folder has been loaded. A [playlist](Playlists) is the exception: it adds the files it lists to the cache itself.
 
 ## The first scan
 
@@ -33,8 +33,9 @@ added, renamed or removed outside MediaCockpit, for example by copying over the 
 
 | Do | Effect |
 |---|---|
-| **YELLOW** (*Load cache directory*) | Reloads **one folder**: its entries are deleted from the cache and read again. Folders inside it are **not** included. Asks first, and shows which folder it is |
+| **YELLOW** (*Load cache directory*) | Reloads **one folder**: its entries are deleted from the cache and read again. It shows which folder it is and asks what to load: *This directory only* (the first choice), *This directory and all its subdirectories*, or *Cancel* |
 | **MENU**, *Load cache bookmark* | Reloads the **whole favorite** the selected tile belongs to, with everything below it. Asks first. This is the same as the first scan for that favorite |
+| Open a [playlist](Playlists) | The files of the playlist that are not in the cache yet are added, up to 50 at a time |
 | Delete a file with **RED** | The cache forgets the file |
 | Rotate a picture with **YELLOW** in the slideshow | The cache entry and the thumbnail are renewed |
 
@@ -44,10 +45,17 @@ done.
 Which folder **YELLOW** reloads depends on the tile under the cursor: on a **file** or on the **parent tile** (`..`) it
 is the folder you are in, on a **folder** tile it is that folder.
 
-A typical case: you copied a folder of new holiday pictures onto the disk. The new folder is not shown in its parent
-folder yet. Open the parent folder, put the cursor on the parent tile (`..`) and press **YELLOW** to reload it: the new
-folder appears. Select the new folder and press **YELLOW** again to load its pictures and make their thumbnails. If the
-new folder has sub-folders, load each of them the same way, or use *Load cache bookmark* once for the whole favorite.
+A typical case: you copied a folder of new holiday pictures, with sub-folders, onto the disk. The new folder is not
+shown in its parent folder yet. Open the parent folder, put the cursor on the parent tile (`..`) and press **YELLOW**:
+choose *This directory only* to make the new folder appear. Select the new folder, press **YELLOW** again and choose
+*This directory and all its subdirectories* to load all its pictures and make their thumbnails in one go. A choice of
+*This directory only* would load only the files directly in it.
+
+### Links to folders
+
+A symbolic link to a folder is shown as a folder tile and can be opened like one. When a load reads the folders below a
+favorite, it does not follow a link to a folder that it has read already, or to a folder above it: a link that points
+back up the tree does not make the load run in circles.
 
 ## Favorites
 

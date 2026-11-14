@@ -10,9 +10,11 @@ folder opens at once, without waiting for a disk to spin up.
 The screenshots in this wiki show the German user interface. The plugin is translated into German and Italian; texts
 without a translation (the newest ones may not have an Italian one yet) and all other languages show the English text.
 
-This wiki describes the current development state, which is newer than the last release (0.18.1). The music player,
-the window look of the slideshow screen and the playback of videos and background music through Enigma2 itself are
-new since then.
+This wiki describes the current development state, which is newer than the last release (0.19.0). New since then: the
+colours of the tiles and of the picture background come from the skin instead of settings; playlists show a line they
+cannot use as an unavailable tile and add their files to the cache themselves; more picture formats (`.bmp`, `.gif`)
+and music formats are listed; the yellow key can load a folder with its subdirectories; and the date of a video follows
+the date style of the box.
 
 ## What it does
 

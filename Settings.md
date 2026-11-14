@@ -16,16 +16,12 @@ Open the settings with **MENU** and then *Setup*. The screen is the standard Eni
 
 | Setting | Default | Effect |
 |---|---|---|
-| *Tile foreground color* | default (light grey) | Text colour of the tiles |
-| *Tile background color* | default (dark blue) | Colour of the tiles |
-| *Tile selection foreground color* | default (white) | Text colour of the tile with the cursor |
-| *Tile selection background color* | default (light blue) | Colour of the tile with the cursor |
 | *Tile selection size offset* | 10 | How much larger the tile with the cursor is, in pixels per side (0 to 50) |
 | *Tile selection font offset* | 2 | How much larger its text is, in points (0 to 10) |
 | *Tile selection frame* | On | Draws a frame around the tile with the cursor |
-| *Tile selection frame color* | default (light grey) | Colour of that frame |
 
-The colours can be any colour name of the skin or *default*.
+The **colours** of the tiles (normal and selected, text and background, the frame) are not settings. They come from the
+skin and change with it, so the tiles always match the rest of the screen.
 
 ## Pictures and thumbnails
 
@@ -43,7 +39,8 @@ The colours can be any colour name of the skin or *default*.
 | *Transition quality* | normal | *low*, *normal* or *high*. Higher looks better and needs more memory and preparation time. Needs PicAniCockpit |
 | *Ken Burns effect* | Off | Every picture slowly zooms in while it is shown. Needs PicAniCockpit |
 | *Slideshow endless loop* | Off | Off: the slideshow ends after the last picture. On: it starts again |
-| *Picture background color* | black | The colour behind a picture that does not fill the screen |
+
+The colour behind a picture that does not fill the screen is not a setting: it is a very dark colour of the skin.
 
 ## Videos
 
@@ -51,7 +48,6 @@ The colours can be any colour name of the skin or *default*.
 |---|---|---|---|
 | *Resume video at last position* | Off | intermediate | Asks whether to continue a video where you stopped it |
 | *Video start at* | beginning | intermediate | *beginning*, *first mark* or *event start*, see [Movies](Movies#where-the-video-starts) |
-| *Movie date format* | DD.MM.YYYY HH:MM | | How the date is written in the information about a video. Twelve formats to choose from |
 
 ## Cache and log
 

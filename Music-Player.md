@@ -1,7 +1,8 @@
 # Music Player
 
-MediaCockpit plays the songs (`.mp3` and `.wma`, see [Supported Files](Supported-Files)) of a folder or a playlist
-in two ways: in its own **music player** screen, and as **background music** while a slideshow runs.
+MediaCockpit plays the songs (`.mp3`, `.flac`, `.ogg`, `.m4a` and the other formats on
+[Supported Files](Supported-Files)) of a folder or a playlist in two ways: in its own **music player** screen, and as
+**background music** while a slideshow runs.
 
 ## The music player
 

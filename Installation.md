@@ -12,7 +12,7 @@ The package is `enigma2-plugin-extensions-mediacockpit`. It is architecture inde
 
 | Package | Why |
 |---|---|
-| `python3-pillow` | Thumbnails and picture rotation |
+| `python3-pillow` | Thumbnails, picture rotation and the conversion of BMP and GIF pictures |
 | `ffmpeg` | Thumbnails of videos (see [Movies](Movies#thumbnails)) |
 | `enigma2-plugin-systemplugins-mountcockpit` | Favorites and mount handling |
 | `enigma2-plugin-systemplugins-cachecockpit` | The SQL cache and the file manager |

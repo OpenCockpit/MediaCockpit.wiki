@@ -18,8 +18,8 @@ slideshow runs through what the tile screen shows. To run through several folder
 
 ## While it runs
 
-The screen shows only the picture, over the whole screen, with the colour set in *Picture background color* behind
-pictures that do not fill it. A new picture appears every *Slideshow duration* (5 seconds by default, 3 to 30); the
+The screen shows only the picture, over the whole screen, with a very dark colour of the skin behind pictures that do
+not fill it. A new picture appears every *Slideshow duration* (5 seconds by default, 3 to 30); the
 transition takes part of that time.
 
 | Key | Action |
@@ -27,7 +27,7 @@ transition takes part of that time.
 | **PLAY** or **GREEN** | Pause or start again |
 | **RIGHT** / **LEFT** (**NEXT** / **PREVIOUS**) | Next / previous picture at once |
 | **STOP** | Pause (or stop a video and go on) |
-| **OK** | Show or hide the window |
+| **OK** | Show which picture it is (see below). When the slideshow is paused: show or hide the window |
 | **EXIT** or **RED** | Leave |
 
 When the last picture has been shown, the slideshow ends with the message *End of slideshow* and stays on the last
@@ -35,9 +35,14 @@ picture, unless *Slideshow endless loop* is on: then it starts again at the firs
 
 ![Slideshow with the window shown](mdc3.jpg)
 
-With **OK** the window appears (screenshot above): the header shows which picture it is (`3/8 - name`), the footer shows
-the keys for leaving, starting the slideshow, rotating and changing the transition, and the picture becomes a little
-smaller. **OK** again hides it.
+With the slideshow **paused**, **OK** shows the window (screenshot above): the header shows which picture it is
+(`3/8 - name`), the footer shows the keys for leaving, starting the slideshow, rotating and changing the transition, and
+the picture becomes a little smaller. **OK** again hides it.
+
+While a slideshow with transitions is **running**, the pictures stay over the whole screen and hide the window. **OK**
+then shows the same line, the number and the name of the picture, as a short message with a dark background over the
+picture. It goes away after five seconds, or when you press **OK** again. To get at the keys, pause the slideshow
+first with **PLAY**.
 
 ## Looking at single pictures
 

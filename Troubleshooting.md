@@ -7,13 +7,22 @@ MediaCockpit shows what is in its cache and does not look at the disk when a fol
 cursor on one of its files (or on the parent tile) and press **YELLOW**. A new folder inside another one shows up
 after you reload the folder that holds it. See [Cache and Loading](Cache-and-Loading).
 
-**A playlist shows fewer entries than it has lines.**
-Entries are dropped silently when the file does not exist, is of an unsupported type, is a stream address, or is
-not in the cache. Load the folders the playlist points to. See [Playlists](Playlists#why-an-entry-may-be-missing).
+**A playlist shows tiles marked "unavailable".**
+Those lines do not point to a usable file: the file does not exist (check the path and the letter case), the line is a
+stream address, or the path is a folder. See [Playlists](Playlists#unavailable-entries).
+
+**A playlist shows fewer tiles than it has lines.**
+A file that is listed twice gives one tile. And a playlist adds at most 50 files that are not in the cache yet each
+time it is opened; a message says how many are left. Open the playlist again, or load the folders with **YELLOW**. See
+[Playlists](Playlists#files-that-are-not-in-the-cache-yet).
 
 **A file is not shown although it is loaded.**
-Check the extension; see [Supported Files](Supported-Files). A `.bmp`, `.gif`, `.ogg` or `.flac` is never listed. Names
-that start with a dot are hidden.
+Check the extension; see [Supported Files](Supported-Files). A file with another extension, for example `.webp`, is
+never listed. Names that start with a dot are hidden.
+
+**Files of a type that was added in an update are not shown.**
+They are not in the cache yet. Load the folders again with **YELLOW** (this directory and all its subdirectories), or
+reload the favorite with **MENU** and *Load cache bookmark*.
 
 **A whole disk is gone.**
 A favorite on a disk or share that is not mounted is hidden. Mount it, and it is back without a new scan.
@@ -53,8 +62,8 @@ MediaCockpit tries once more after about eight seconds and then goes on with the
 of the file. See the [log](#the-log).
 
 **The slideshow has no sound from the songs.**
-Songs only play in the background when they are in the same folder or playlist as the pictures, and only `.mp3` and
-`.wma` count. See [Music Player](Music-Player#background-music-in-a-slideshow).
+Songs only play in the background when they are in the same folder or playlist as the pictures, and they must be of a
+[supported type](Supported-Files). See [Music Player](Music-Player#background-music-in-a-slideshow).
 
 ## Music
 
@@ -86,5 +95,5 @@ If something does not work and the lines above do not help, make a log:
 - Playlists cannot be edited in MediaCockpit.
 - Folders cannot be deleted in MediaCockpit; files can.
 - A slideshow runs through the list that is shown, not through the sub-folders; use a playlist for that.
-- Only `.jpg`, `.jpeg` and `.png` pictures and `.mp3` and `.wma` songs are listed.
+- Only the file types on [Supported Files](Supported-Files) are listed.
 - New files are not noticed until the folder is loaded.

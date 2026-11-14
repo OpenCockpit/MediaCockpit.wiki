@@ -64,4 +64,6 @@ or **EXIT** close the screen.
 
 ## Supported pictures
 
-`.jpg`, `.jpeg` and `.png`. See [Supported Files](Supported-Files).
+`.jpg`, `.jpeg`, `.png`, `.bmp` and `.gif`. A BMP or GIF is converted for the screen. It has no EXIF data, so there
+is no camera information and no automatic rotation for it; an animated GIF shows its first picture only. See
+[Supported Files](Supported-Files).

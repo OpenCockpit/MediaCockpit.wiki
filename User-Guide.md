@@ -24,12 +24,15 @@ This page describes the tile screen, the main screen of MediaCockpit. Every key 
 | **Picture** | Thumbnail | Show the picture, see [Slideshows](Slideshows#looking-at-single-pictures) | Start a slideshow at this picture |
 | **Video** | Film icon and name (a thumbnail if there is one) | Play the video, see [Movies](Movies) | Start a slideshow at this video |
 | **Song** | Loudspeaker icon and name | Open the [music player](Music-Player) | Slideshow with background music, or the music player if there is nothing to show |
+| **Unavailable** (only in a playlist) | Marked tile with the name | Shows the message *The file is not available.* | Start a slideshow at the next entry |
 
 ![Pictures](mdc2.jpg)
 
 A playlist is shown like a folder (see [Playlists](Playlists)):
 
 ![A playlist with pictures, videos and a song](mdc5.jpg)
+
+A line of a playlist that does not point to a usable file appears as an *unavailable* tile.
 
 The parent folder tile can be switched off in the [settings](Settings) (*Show parent directory tile*). The key left
 of **PLAY** (**PREVIOUS**) goes up one folder in any case.
@@ -68,7 +71,7 @@ favorite.
 
 | Entry | Does |
 |---|---|
-| *Load cache directory* | Same as **YELLOW**: reload the folder of the selected tile |
+| *Load cache directory* | Same as **YELLOW**: reload a folder, with or without its subdirectories |
 | *Load cache bookmark* | Reload the whole favorite the selected tile belongs to, with everything below it |
 | *Show load progress* | Same as **8** |
 | *Setup* | The [settings](Settings) |
@@ -91,7 +94,8 @@ previous and the next entry.
 
 ## Deleting a file
 
-**RED** (*Delete file*) is shown when the cursor is on a file. It asks first: *Do you really want to delete the file?*
+**RED** (*Delete file*) is shown when the cursor is on a file (not on a folder, and not on an unavailable tile of a
+playlist). It asks first: *Do you really want to delete the file?*
 
 - For a **picture**, the picture and its thumbnail and rotated copy are deleted.
 - For a **video, song or playlist**, **every file with the same name and any extension** is deleted: a recording

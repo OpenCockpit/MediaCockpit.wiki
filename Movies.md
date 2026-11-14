@@ -55,4 +55,6 @@ You can also put your own picture there: any JPEG with that name will be used.
 
 ## Dates
 
-*Movie date format* sets how the date is written in the information about a video.
+The date and time in the information about a video are written in the date style and the time style of the box, the
+same as in the Enigma2 movie list. MediaCockpit has no setting of its own for them: change them in the user interface
+settings of the box.
