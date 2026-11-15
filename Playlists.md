@@ -4,8 +4,8 @@ A playlist is a plain text file with the extension `.m3u` that lists pictures, v
 disks. MediaCockpit shows it like a folder, and a slideshow can run through it. This is the way to show files from
 several folders together.
 
-MediaCockpit reads playlists but does not edit them. Write them on a PC (any text editor) or with a media program that
-saves `.m3u`, and copy them to the box.
+You can write playlists on a PC (any text editor) or with a media program that saves `.m3u`, or make and change them in
+MediaCockpit itself, see [Editing a playlist](#editing-a-playlist).
 
 ![A folder with playlists](mdc4.jpg)
 
@@ -69,12 +69,33 @@ its own files: when you open it, the files that exist and are not in the cache y
 to 50 at a time (every one needs its camera data read and a thumbnail made, which takes time). If more are missing, a
 message tells how many: *N entries of the playlist are not in the cache yet. Open the playlist again to add more, or
 load their directory with the yellow key.* Open the playlist again, or load the folders (put the cursor on one of their
-files and press **YELLOW**, or use **MENU** and *Load cache bookmark* for a whole favorite).
+files and press **YELLOW**; for a whole favorite choose *This directory and all its subdirectories*).
 
 A file of a type that MediaCockpit does not support (see [Supported Files](Supported-Files)) is added and shown too, but
 it cannot be opened.
 
 The playlist file itself must be in the cache: if a new `.m3u` does not appear in its folder, load the folder.
+
+## Editing a playlist
+
+All of it is done in the tile screen, and changes the `.m3u` file itself.
+
+| Do | How |
+|---|---|
+| **Add a file** | Select a picture, a video or a song, press **MENU**, choose *Add to playlist*. A list of all playlists in the cache opens; choose one, or *New playlist...* and type a name. A new playlist is made in the folder of the file (`Name.m3u`) and appears there at once |
+| **Remove an entry** | Open the playlist, select the entry, **MENU**, *Remove from playlist*. Only the line is removed, the file stays. The cursor goes to the next entry |
+| **Move an entry** | Open the playlist, select the entry, press **PREVIOUS** (one place backward) or **NEXT** (one place forward). The order of the playlist is the order of its file, so the file is rewritten |
+
+- The list of playlists starts on the playlist that a file was added to **last time** (it is remembered, also after a
+  restart), so you can add file after file to the same one with **MENU**, *Add to playlist*, **OK**. If there is none, it
+  starts on the playlist that is shown.
+- A file that is added gets a **relative** path when it is below the folder of the playlist, otherwise an absolute one.
+  A file that is in the playlist already is not added twice (a message says so).
+- Comment lines (`#EXTM3U`, `#EXTINF:...`) stay with their entry. Blank lines are dropped.
+- A line that is listed more than once is shown once. Removing it removes all of its lines. Moving it keeps the first one.
+- Unavailable entries (lines that point to nothing) can be moved and removed in the same way.
+- If the playlist cannot be written (a read-only disk or share), a message says so and nothing changes.
+- *Delete file* in the menu deletes the **file** itself, not the line of the playlist.
 
 ## Tips
 

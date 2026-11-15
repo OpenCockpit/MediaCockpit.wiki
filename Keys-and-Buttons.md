@@ -15,7 +15,7 @@ same information in one place, screen by screen.
 | **TEXT** | Up one folder |
 | **PREVIOUS** (left of **PLAY**) / **NEXT** (right of **PLAY**) | Move the selected file one place backward / forward in its folder, see [User Guide](User-Guide#moving-files) |
 | **INFO** | Information about the selected entry |
-| **MENU** | The context menu: load cache directory, load cache bookmark, load progress, delete file, setup, about |
+| **MENU** | The context menu: load cache directory, load progress, delete file, add to / remove from a playlist, setup, about |
 | **RED**, **POWER** | Leave MediaCockpit |
 | **GREEN** | Home: the list of your favorites |
 | **YELLOW** | Load a folder into the cache; asks whether to include its subdirectories |

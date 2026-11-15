@@ -72,10 +72,11 @@ favorite.
 
 | Entry | Does |
 |---|---|
-| *Load cache directory* | Same as **YELLOW**: reload a folder, with or without its subdirectories |
-| *Load cache bookmark* | Reload the whole favorite the selected tile belongs to, with everything below it |
+| *Load cache directory* | Same as **YELLOW**: reload a folder, with or without its subdirectories (on a favorite: the whole favorite) |
 | *Show load progress* | Same as **8** |
 | *Delete file* | Delete the selected file, see [Deleting a file](#deleting-a-file) |
+| *Add to playlist* | Add the selected file to a playlist, see [Playlists](Playlists#editing-a-playlist) |
+| *Remove from playlist* | (only inside a playlist) Remove the selected entry from it |
 | *Setup* | The [settings](Settings) |
 | *About* | Version and licence |
 
@@ -84,11 +85,18 @@ How loading works and why you need it is explained in [Cache and Loading](Cache-
 ## Order of the tiles
 
 Folders come first, then playlists, then pictures, videos and songs together in one sort order. The order is chosen
-in the [settings](Settings) (*Sort*): by name (A to Z or Z to A, the default is A to Z) or by date. The date of a
-picture is the time it was taken (from the EXIF data, or the file date when it has none). Videos and songs have no
-date, so sorting by date only really orders the pictures. A playlist keeps the order of its file, it is never sorted.
+in the [settings](Settings) (*Sort*):
 
-*Manual sort* is your own order, see [Moving files](#moving-files).
+- **Name A-Z** or **Name Z-A** (the default is A to Z). Upper and lower case and accents are ignored, and numbers count
+  by their value: `img2.jpg` comes before `img10.jpg`.
+- **Date, oldest first** or **Date, newest first**. The date of a picture is the time it was taken (from the EXIF data,
+  or the file date when it has none). The date of a video, a song or a playlist is the date of the file. Files with the
+  same date are ordered by name.
+- **Manual sort**, your own order, see [Moving files](#moving-files).
+
+Turning the order around never moves the folders and playlists behind the files. A playlist keeps the order of its file,
+it is never sorted. After an update, load a folder into the cache again to give its videos and songs their file date;
+until then they have no date and are ordered by name.
 
 ## Moving files
 
@@ -100,13 +108,16 @@ stays on the file. Press the key once for every place.
   and in the cache. So it is still there when the cache is rebuilt, and it goes along when you copy the folder.
 - The **first move** switches *Sort* to *Manual sort* (a message tells you) and stores the order the files are shown
   in at that moment, so nothing else changes place.
-- Files that are not in the order file, for example new ones, come after the others, sorted by date and name. Names of
-  files that no longer exist are ignored.
-- Only **files** can be moved: not folders, not the parent tile, not playlists and not unavailable tiles. The entries
-  of a **playlist** cannot be moved; edit the `.m3u` file instead (see [Playlists](Playlists)).
+- With *Manual sort* the order file is the only order. When you open a folder, files that are not in it yet (new ones) are
+  **added at its end**, ordered by date and name among themselves, so the file always lists every file of the folder.
+  Names of files that no longer exist stay in the file and do no harm.
+- Only **files** can be moved: not folders, not the parent tile and not playlists. In a **playlist** the same keys move
+  the entries (also unavailable ones), but there the playlist file is the order, see
+  [Editing a playlist](Playlists#editing-a-playlist).
 - A slideshow, the music player and the left / right keys of the information screen follow the manual order.
-- If the folder cannot be written (a disk that is read-only or full), a message says so and the order stays as it was.
-- A file that you rename, or move to another folder, outside MediaCockpit loses its place and comes after the others.
+- If the folder cannot be written (a disk that is read-only or full), moving a file shows a message and the order stays as
+  it was. New files are then shown at the end anyway (by date and name), only the order file does not know them.
+- A file that you rename, or move to another folder, outside MediaCockpit loses its place: under its new name it is a new file and is added at the end.
 - If you change `.mediacockpit_order` yourself, on a PC for example, load the folder with **YELLOW** so that
   MediaCockpit reads it (see [Cache and Loading](Cache-and-Loading)).
 

@@ -33,8 +33,7 @@ added, renamed or removed outside MediaCockpit, for example by copying over the 
 
 | Do | Effect |
 |---|---|
-| **YELLOW** (*Load cache directory*) | Reloads **one folder**: its entries are deleted from the cache and read again. It shows which folder it is and asks what to load: *This directory only* (the first choice), *This directory and all its subdirectories*, or *Cancel* |
-| **MENU**, *Load cache bookmark* | Reloads the **whole favorite** the selected tile belongs to, with everything below it. Asks first. This is the same as the first scan for that favorite |
+| **YELLOW**, or **MENU** and *Load cache directory* | Reloads **one folder**: its entries are deleted from the cache and read again. It shows which folder it is and asks what to load: *This directory only* (the first choice), *This directory and all its subdirectories*, or *Cancel* |
 | Open a [playlist](Playlists) | The files of the playlist that are not in the cache yet are added, up to 50 at a time |
 | Delete a file (**MENU**, *Delete file*) | The cache forgets the file |
 | Move a file with **PREVIOUS** / **NEXT** | The new order is written to `.mediacockpit_order` in the folder and stored in the cache at once, without reading the folder again |
@@ -67,7 +66,8 @@ back up the tree does not make the load run in circles.
 
 Only what is below a **favorite** is known to the cache. A new favorite (the **BLUE** key, see
 [User Guide](User-Guide#favorites-bookmarks-and-home)) is empty until it has been loaded: select it in the list of
-favorites (**GREEN**), press **MENU** and choose *Load cache bookmark*.
+favorites (**GREEN**), put the cursor on it and press **YELLOW**: choose *This directory and all its subdirectories*. That
+is the same as the first scan for that favorite. To reload a favorite from deep inside it, go up to its folder first.
 
 A favorite on a disk or a network share that is **not mounted** is hidden. Its entries stay in the cache and come
 back when the share is mounted again, without a new scan.

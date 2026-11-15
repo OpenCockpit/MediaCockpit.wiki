@@ -8,8 +8,7 @@ Open the settings with **MENU** and then *Setup*. The screen is the standard Eni
 | Setting | Default | Effect |
 |---|---|---|
 | *Start with top level favorites* | On | On: MediaCockpit starts with the list of your favorites. Off: it starts in the folder you left it in |
-| *Sort* | Alpha sort up | The order of the tiles: *Alpha sort up* (A to Z), *Alpha sort down* (Z to A), *Date sort down* (oldest first), *Date sort up* (newest first), *Manual sort* (your own order, set by moving a file with **PREVIOUS** / **NEXT**, see [User Guide](User-Guide#moving-files)). Only pictures have a date, see [User Guide](User-Guide#order-of-the-tiles) |
-| *Sort across directories* | Off | Sorts by the file name alone instead of the whole path. Only matters for a list that holds files from several folders; in a normal folder you see no difference |
+| *Sort* | Name A-Z | The order of the tiles: *Name A-Z*, *Name Z-A*, *Date, oldest first*, *Date, newest first*, *Manual sort* (your own order, set by moving a file with **PREVIOUS** / **NEXT**, see [User Guide](User-Guide#moving-files)). See [User Guide](User-Guide#order-of-the-tiles) |
 | *Show parent directory tile* | On | Shows the parent tile (`..`) as the first tile of every folder. The **EXIT** and **TEXT** keys go up either way |
 
 ## Tile look

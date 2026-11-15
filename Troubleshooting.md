@@ -22,7 +22,7 @@ never listed. Names that start with a dot are hidden.
 
 **Files of a type that was added in an update are not shown.**
 They are not in the cache yet. Load the folders again with **YELLOW** (this directory and all its subdirectories), or
-reload the favorite with **MENU** and *Load cache bookmark*.
+reload the favorite: put the cursor on it in the list of favorites and press **YELLOW**.
 
 **A whole disk is gone.**
 A favorite on a disk or share that is not mounted is hidden. Mount it, and it is back without a new scan.
@@ -60,7 +60,8 @@ The order is stored by file name. A file that you rename outside MediaCockpit lo
 you move into another folder. Move it back into place with **PREVIOUS** / **NEXT**.
 
 **The order differs from what I put in the file by hand.**
-MediaCockpit reads the order file when a folder is loaded into the cache. Load the folder with **YELLOW**. Lines that
+MediaCockpit reads the order file when a folder is loaded into the cache. Load the folder with **YELLOW**. Files that are
+not in the file are added at its end when you open the folder in *Manual sort*. Lines that
 name files that do not exist are ignored, and a name that appears twice counts once.
 
 ## Slideshows
