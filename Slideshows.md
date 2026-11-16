@@ -7,14 +7,19 @@ Press **PLAY** on a tile in the tile screen:
 | Cursor on | What happens |
 |---|---|
 | A picture or a video | The slideshow starts at that entry and goes on through the rest of the folder or playlist |
-| A folder or a playlist | The folder or playlist opens and its slideshow starts at the first picture or video |
+| A folder | A slideshow of **everything in the folder and below it**, starting at the first picture or video. The folder is not opened, and the tile screen is back on that folder when the slideshow ends |
+| A playlist | The playlist opens and its slideshow starts at the first picture or video. A folder in the playlist is included with everything in it |
 | The parent folder tile or a song | The slideshow starts at the next picture or video |
 
-If the list contains no picture and no video but songs, **PLAY** opens the [music player](Music-Player) instead.
+If the list contains no picture and no video but songs, **PLAY** opens the [music player](Music-Player) instead. A folder
+with no picture and no video anywhere below it shows the message *There is no picture or video in the folder.*
 
-The slideshow shows the pictures of the list in the order of the tiles. Folders inside the list are not entered: the
-slideshow runs through what the tile screen shows. To run through several folders, put them in a
-[playlist](Playlists).
+The slideshow shows the pictures in the order of the tiles. For a folder that is: the subfolders first, one after the
+other and each with its own subfolders first, then the files of the folder itself, everything in the *Sort* order of
+the [settings](Settings). Songs found on the way play as background music. For several folders that are not below one
+another, put them in a [playlist](Playlists).
+
+Only what is in the [cache](Cache-and-Loading) is shown: load a folder first if it has new files.
 
 ## While it runs
 
@@ -24,11 +29,14 @@ transition takes part of that time.
 
 | Key | Action |
 |---|---|
-| **PLAY** or **GREEN** | Pause or start again |
+| **PLAY** | Pause or start again |
 | **RIGHT** / **LEFT** (**NEXT** / **PREVIOUS**) | Next / previous picture at once |
 | **STOP** | Pause (or stop a video and go on) |
 | **OK** | Show which picture it is (see below). When the slideshow is paused: show or hide the window |
-| **EXIT** or **RED** | Leave |
+| **MENU** | Next transition |
+| **EXIT** | Leave |
+
+Deleting, rotating and cropping work with the slideshow **paused**, see [Editing a picture](#editing-a-picture).
 
 When the last picture has been shown, the slideshow ends with the message *End of slideshow* and stays on the last
 picture, unless *Slideshow endless loop* is on: then it starts again at the first one.
@@ -36,7 +44,7 @@ picture, unless *Slideshow endless loop* is on: then it starts again at the firs
 ![Slideshow with the window shown](mdc3.jpg)
 
 With the slideshow **paused**, **OK** shows the window (screenshot above): the header shows which picture it is
-(`3/8 - name`), the footer shows the keys for leaving, starting the slideshow, rotating and changing the transition, and
+(`3/8 - name`), the footer shows the keys for deleting, rotating, cropping and starting the slideshow, and
 the picture becomes a little smaller. **OK** again hides it.
 
 While a slideshow with transitions is **running**, the pictures stay over the whole screen and hide the window. **OK**
@@ -47,13 +55,14 @@ first with **PLAY**.
 ## Looking at single pictures
 
 **OK** on a picture in the tile screen opens it in the same screen, but without a running slideshow. Step through the
-pictures with **LEFT** / **RIGHT**, rotate with **YELLOW**, press **INFO** for the camera data, **GREEN** or **PLAY**
-to start the slideshow from here, **EXIT** to go back to the tiles.
+pictures with **LEFT** / **RIGHT**, press **INFO** for the camera data, **PLAY** to start the slideshow from here,
+**EXIT** to go back to the tiles. A single picture can be edited the same way as a paused slideshow, see
+[Editing a picture](#editing-a-picture).
 
 ## Transitions
 
 The transition between two pictures is chosen in the settings (*Slideshow animation*) and can be changed during the
-slideshow with the **BLUE** key: every press selects the next one and shows its name for a moment. The transitions are
+slideshow with the **MENU** key: every press selects the next one and shows its name for a moment. The transitions are
 played by PicAniCockpit. The choice is remembered.
 
 | Transition | Looks like |
@@ -85,16 +94,34 @@ and the zoom ends when the next transition begins. It works together with every 
 
 Without PicAniCockpit installed there are no transitions and no zoom; the pictures are cut in.
 
-## Rotating a picture
+## Editing a picture
 
-**YELLOW** turns the picture 90 degrees clockwise each time you press it; four presses are back at the start. The
-picture is rotated immediately. See [Pictures](Pictures#rotating-pictures) for what is written to the file.
+With a single picture or a **paused** slideshow (press **PLAY** or **STOP** first) the coloured keys change the picture
+that is shown:
+
+| Key | What |
+|---|---|
+| **RED** | Delete the picture. It asks (*Delete this picture?*, the default is *No*) and renames the picture to `name.jpg.del` |
+| **GREEN** | Rotate by any angle, up to 45 degrees each way, optionally cutting away the empty corners |
+| **YELLOW** | Rotate by 90 degrees clockwise each time you press it; four presses are back at the start. This one is immediate and works for every picture type |
+| **BLUE** | Crop: a frame that you make smaller and move over the picture |
+
+GREEN and BLUE work on `.jpg` and `.png` pictures; for others the message *This kind of picture cannot be edited* is
+shown. The keys of the rotate and crop screens are on [Keys and Buttons](Keys-and-Buttons#rotate-screen), and
+[Pictures](Pictures#editing-pictures) tells what is written to the disk. After a delete the next picture is shown (when it was the
+last one, the viewer closes), and the picture is gone from the tile screen too.
 
 ## Videos in a slideshow
 
 A list can contain videos between the pictures. A video is played full screen with its own sound, and the slideshow
 goes on with the next entry when it is over. **STOP** ends a video early. If a video does not start, MediaCockpit tries
-once more after about eight seconds and then goes on with the next slide.
+once more after about eight seconds and then goes on with the next slide. If the end of a video is not reported by the
+player, the slideshow goes on five seconds after the length of the video.
+
+Videos that the box cannot play itself, such as **MJPEG** (many cameras and phones record it in `.avi`), Theora, AV1,
+ProRes, DV and a few old codecs, are converted on the fly by `ffmpeg` and played from there; `ffmpeg` has to be installed
+for that (see [Supported Files](Supported-Files)). The conversion runs while the video plays and needs no space on the
+disk, but the video starts a moment later than a normal one.
 
 ## Background music
 

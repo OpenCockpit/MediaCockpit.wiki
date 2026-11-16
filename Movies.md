@@ -13,6 +13,11 @@ Which videos the box can play depends on the box and its image, not on MediaCock
 with a [video extension](Supported-Files) and hands it to Enigma2. If the box lacks the codec, Enigma2 says so, or the
 picture stays black.
 
+There is one exception: videos in a codec that the video decoder of the box has no input for (**MJPEG**, which many cameras
+and phones write into `.avi` files, and also Theora, AV1, ProRes, DV and a few old ones) are converted to H.264 on the
+fly by `ffmpeg`, and the player plays the result. It happens both in the tile screen and in a slideshow, needs no space on
+the disk and is not visible, except that the video starts a moment later.
+
 Videos inside a slideshow are played by the slideshow, not by this player; see [Slideshows](Slideshows#videos-in-a-slideshow).
 
 ## Where the video starts

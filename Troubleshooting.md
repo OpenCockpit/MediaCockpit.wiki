@@ -38,8 +38,17 @@ The thumbnail is made while a folder is loaded, and only if *Create thumbnails* 
 again. A picture that cannot be read (damaged file) never gets one.
 
 **A picture is shown turned.**
-Rotate it with **YELLOW** in the picture viewer. For JPEG files this changes the EXIF orientation of the file, so it
-stays that way. Mirrored pictures are not handled.
+Rotate it with **YELLOW** in the picture viewer (90 degrees each press). For JPEG files this changes the EXIF
+orientation of the file, so it stays that way. A picture that is only slightly crooked can be turned by any angle with
+**GREEN**, see [Pictures](Pictures#editing-pictures). Mirrored pictures are not handled.
+
+**GREEN or BLUE in the viewer says "This kind of picture cannot be edited".**
+Rotating by any angle and cropping work on `.jpg` and `.png` only. Use **YELLOW** for a 90 degree turn of other types.
+
+**A picture I edited has a twin `name.jpg.orig`, or I deleted a picture and it is still on the disk as `name.jpg.del`.**
+That is intended: the first edit keeps the original as `.orig`, and a deleted picture or folder is renamed to `.del`, not
+erased. Delete them by hand when you do not need them any more, or rename them back to restore. They are not shown in
+MediaCockpit (see [the blacklist](Cache-and-Loading#the-blacklist)).
 
 **Strange files `name.transformed.jpg` (or an old `name.thumbnail.jpg`) appear next to my pictures.**
 MediaCockpit made them (the thumbnails of pictures are in the cache now; an old thumbnail file is taken into it and removed
@@ -104,11 +113,16 @@ Lines marked *intermediate* or *expert* are hidden at a lower setup level of the
 ## Leaving
 
 **EXIT does not leave MediaCockpit.**
-That is intended: **EXIT** goes up one folder, and in the list of favorites it only shows a message. Press **RED** (or
-**POWER**) to leave. See [User Guide](User-Guide#leaving).
+That is intended: **EXIT** goes up one folder. It leaves only in the list of favorites, where there is no folder
+above. **RED** (or **POWER**) leaves from anywhere. See [User Guide](User-Guide#leaving).
 
-**There is no key to delete a file.**
-Deleting is in the context menu: **MENU**, *Delete file*. See [User Guide](User-Guide#deleting-a-file).
+**There is no key to delete a file or folder.**
+Deleting is in the context menu: **MENU**, *Delete*. See [User Guide](User-Guide#deleting-files-and-folders). A picture
+can also be deleted with **RED** in the viewer, when the slideshow is paused.
+
+**The cache is still loading although I left MediaCockpit.**
+That is intended: a load runs as a job of its own, in the background, and is shown in the job list. See
+[Cache and Loading](Cache-and-Loading#loading-in-the-background).
 
 ## The log
 
@@ -122,8 +136,7 @@ If something does not work and the lines above do not help, make a log:
 
 ## Known limits
 
-- Playlists cannot be edited in MediaCockpit.
-- Folders cannot be deleted in MediaCockpit; files can.
-- A slideshow runs through the list that is shown, not through the sub-folders; use a playlist for that.
+- A deleted folder is renamed to `name.del`, not erased; a deleted picture in the viewer to `name.jpg.del`.
+- Rotating by any angle and cropping work on `.jpg` and `.png` only.
 - Only the file types on [Supported Files](Supported-Files) are listed.
 - New files are not noticed until the folder is loaded.

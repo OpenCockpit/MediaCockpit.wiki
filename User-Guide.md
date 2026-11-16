@@ -19,12 +19,18 @@ This page describes the tile screen, the main screen of MediaCockpit. Every key 
 | Tile | Looks like | **OK** | **PLAY** |
 |---|---|---|---|
 | **Parent folder** (`..`) | Arrow | Go up one folder | Start a slideshow at the next picture or video |
-| **Folder** | Folder icon and name | Open the folder | Open the folder and start its slideshow |
-| **Playlist** (`.m3u`) | Document icon and name | Open the playlist | Open the playlist and start its slideshow |
+| **Folder** | Folder icon and name | Open the folder | Start a slideshow of everything in the folder and below it. The folder is not opened |
+| **Playlist** (`.m3u`) | Document icon and name | Open the playlist | Open the playlist and start its slideshow. Folders in the playlist are included with everything in them |
 | **Picture** | Thumbnail | Show the picture, see [Slideshows](Slideshows#looking-at-single-pictures) | Start a slideshow at this picture |
 | **Video** | Film icon and name (a thumbnail if there is one) | Play the video, see [Movies](Movies) | Start a slideshow at this video |
 | **Song** | Loudspeaker icon and name | Open the [music player](Music-Player) | Slideshow with background music, or the music player if there is nothing to show |
 | **Unavailable** (only in a playlist) | Marked tile with the name | Shows the message *The file is not available.* | Start a slideshow at the next entry |
+
+**PLAY** on a folder reads the folder and all the folders below it from the cache and shows them in the order of the tiles:
+the pictures and videos of the subfolders first, one subfolder after the other (each in the sort order you chose), then
+the files of the folder itself. When the slideshow is over, the tile screen is back with the cursor on that folder, so
+you can start the next one with **DOWN** and **PLAY**. A folder without a picture or video anywhere below it gives the
+message *There is no picture or video in the folder.* instead. See [Slideshows](Slideshows#starting-a-slideshow).
 
 ![Pictures](mdc2.jpg)
 
@@ -49,22 +55,66 @@ The parent folder tile can be switched off in the [settings](Settings) (*Show pa
 | **EXIT** | Up one folder (the same as **TEXT**) |
 | **RED**, **POWER** | Leave MediaCockpit |
 
+In the list of favorites **EXIT** leaves MediaCockpit as well, because there is no folder above it.
+
 The plugin remembers the folder you were in when you leave it. The next start opens there, unless
 *Start with top level favorites* is on (it is on by default): then it starts with the list of your favorites.
 
 ## Favorites, bookmarks and home
 
-The top level of MediaCockpit is the list of your **favorites**, also called bookmarks: the disks and folders that
-MediaCockpit knows about. They are shown as folder tiles.
+The top level of MediaCockpit is the list of your **favorites**, also called bookmarks. They are shown as folder tiles.
+A favorite is **any folder** you choose: a whole disk or network share, but just as well one folder deep inside a disk,
+for example `/media/hdd/Pictures/Holiday 2025`. You can have as many as you like, and a favorite may lie inside another
+one.
 
 | Key | Action |
 |---|---|
 | **GREEN** (*Home*) | Go to the list of favorites |
 | **BLUE** (*Bookmarks*) | Add or remove favorites. A folder chooser opens |
 
-On the first run the favorites are the folders found in `/media` (`hdd`, `usb`, `mmc`, network mounts and so on).
-Only what is below a favorite is loaded into the cache and shown. When you attach another disk, add its folder as a
-favorite.
+On the first run the favorites are the folders found in `/media` (`hdd`, `usb`, `mmc`, network mounts and so on). They
+are only a start: remove the ones you do not want and add your own.
+
+### What a favorite is for
+
+- **It is a way in.** The list of favorites is the first screen (unless you switched *Start with top level favorites* off)
+  and the place that **GREEN** leads to. A folder you often look at, however deep it is, is one key press away.
+- **It is the border of the cache.** Only what is below a favorite is loaded into the cache and shown, see
+  [Cache and Loading](Cache-and-Loading#favorites). A folder that is not below any favorite is not known to MediaCockpit.
+  So a favorite decides **what is scanned**: choose a favorite for each tree of pictures, videos and music you want, and
+  do not choose a folder with things you do not want in the cache.
+- **It is the top of its tree.** **EXIT** and **TEXT** inside a favorite lead back to the list of favorites, with the cursor
+  on that favorite, and not to the folder above it. This holds for a favorite deep inside a disk as well, so you
+  never see the folders above it. A favorite that lies inside another favorite is shown in the list as an entry of its own,
+  and also as a normal folder tile inside the other one.
+- **It follows the mount.** A favorite on a disk or a network share that is not mounted is hidden until it is mounted
+  again. A favorite is also what the cache uses to find out whether a disk is there.
+- **It is protected.** A favorite cannot be deleted from the tile screen (*A bookmark cannot be deleted.*), and neither
+  can a mount point.
+
+### Adding and removing favorites
+
+**BLUE** opens a folder chooser with two lists: the **favorites** (title *Bookmarks*), where it starts, and the folders of
+the box.
+
+| Key | Action |
+|---|---|
+| **CHANNEL+** / **CHANNEL-** | Switch to the folder list / to the list of favorites (also in the chooser's **MENU**) |
+| **UP**, **DOWN**, **OK** | In the folder list: move, and enter a folder. In the list of favorites: move |
+| **BLUE** | In the folder list: **add** the folder under the cursor as a favorite. In the list of favorites: **remove** the favorite under the cursor, after a question |
+| **GREEN** | Take over the changes and close |
+| **RED**, **EXIT** | Close and drop the changes |
+
+The chooser's **MENU** also offers *create directory* and *remove directory*. System folders (`/bin`, `/etc`, `/usr` and so
+on) cannot be chosen.
+
+Removing a favorite deletes nothing on the disk: the folder is simply no longer shown at the top level, and
+no longer shown or loaded by the cache. The favorites are stored in the settings of MediaCockpit and are known to MountCockpit as well, which
+looks after the mounts.
+
+**A new favorite is empty until it has been loaded.** Select it in the list of favorites, press **YELLOW** and choose
+*This directory and all its subdirectories*, see [Cache and Loading](Cache-and-Loading#favorites). When you attach another
+disk, add its folder as a favorite.
 
 ## The context menu
 
@@ -74,7 +124,7 @@ favorite.
 |---|---|
 | *Load cache directory* | Same as **YELLOW**: reload a folder, with or without its subdirectories (on a favorite: the whole favorite) |
 | *Show load progress* | Same as **8** |
-| *Delete file* | Delete the selected file, see [Deleting a file](#deleting-a-file) |
+| *Delete* | Delete the selected file or folder, see [Deleting files and folders](#deleting-files-and-folders) |
 | *Add to playlist* | Add the selected file to a playlist, see [Playlists](Playlists#editing-a-playlist) |
 | *Remove from playlist* | (only inside a playlist) Remove the selected entry from it |
 | *Setup* | The [settings](Settings) |
@@ -127,20 +177,39 @@ stays on the file. Press the key once for every place.
 see [Pictures](Pictures#the-information-screen). Inside the information screen **LEFT** and **RIGHT** show the
 previous and the next entry.
 
-## Deleting a file
+## Deleting files and folders
 
-**MENU** and *Delete file* delete the file under the cursor. It works on a file only (not on a folder, and not on an
-unavailable tile of a playlist). It asks first: *Do you really want to delete the file?*
+**MENU** and *Delete* delete the file or folder under the cursor. It does not work on the parent tile or on an
+unavailable tile of a playlist. It always asks first, and shows the name.
 
-- For a **picture**, the picture and its thumbnail and rotated copy are deleted.
+### A file
+
+*Do you really want to delete the file?* The file is **deleted for good**.
+
+- For a **picture**, the picture and its thumbnail and rotated copy are deleted. A backup `name.jpg.orig` that was made
+  by editing the picture (see [Pictures](Pictures#editing-pictures)) stays.
 - For a **video, song or playlist**, **every file with the same name and any extension** is deleted: a recording
   `Film.ts` goes together with `Film.ts.meta`, `Film.ts.cuts`, `Film.eit` and so on, and `Song.mp3` takes `Song.jpg`
   with it. Look at the files in the folder before you delete if other files carry the same name.
 
-Folders cannot be deleted from MediaCockpit.
+### A folder
+
+*Do you really want to delete the folder and everything in it?* The default answer is **No**.
+
+A folder is **not erased**. It is renamed to `name.del` (`name.2.del`, `name.3.del` and so on, when that name exists
+already), and everything in it stays on the disk. The folder and its contents disappear from the lists and from the
+cache, and a load does not read a `.del` folder (see [the blacklist](Cache-and-Loading#the-blacklist)). To get a folder
+back, rename it to its old name outside MediaCockpit and load its parent folder (**YELLOW**). To free the space, delete
+the `.del` folder yourself, on a PC for example.
+
+A favorite, a mount point and the root of the file system cannot be deleted: *A bookmark cannot be deleted.*
+
+A picture can also be deleted in the viewer, see [Pictures](Pictures#editing-pictures).
 
 ## Leaving
 
-**RED** (or **POWER**) closes MediaCockpit, starts the channel you were watching again and remembers where you were. **EXIT** does
-not: it goes up one folder, and in the list of favorites it only shows a message that **RED** leaves. That way an
-**EXIT** that you press without thinking does not throw you out of the plugin.
+**RED** (or **POWER**) closes MediaCockpit from anywhere, starts the channel you were watching again and remembers where
+you were. **EXIT** goes up one folder, and leaves MediaCockpit only in the list of favorites, where there is no folder
+above.
+
+A load of the cache that is running **goes on** when you leave: see [Cache and Loading](Cache-and-Loading#loading-in-the-background).

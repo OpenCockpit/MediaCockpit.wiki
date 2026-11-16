@@ -45,7 +45,8 @@ or the **EXIT** or **TEXT** key, goes back to the folder of the `.m3u` file with
 
 ![Inside a playlist: pictures, videos and a song](mdc5.jpg)
 
-**PLAY** on the playlist tile, or on any entry in it, starts the slideshow of the list. Videos play in between the
+**PLAY** on the playlist tile, or on any entry in it, starts the slideshow of the list (folders in it are included with
+everything in them, see [Folders in a playlist](#folders-in-a-playlist)). Videos play in between the
 pictures, and the songs play as [background music](Music-Player#background-music-in-a-slideshow). A playlist with
 only songs opens the music player.
 
@@ -55,12 +56,19 @@ An entry that cannot be used is **not dropped**: it is shown as a tile marked *u
 something is wrong with the list. The header says *Unavailable* instead of *File* while the cursor is on it. This
 happens when
 
-1. the file **does not exist** (check the path, and the case of the letters: Linux is case sensitive),
-2. the line is a **stream** address, or
-3. the path is a **folder**, not a file.
+1. the file **does not exist** (check the path, and the case of the letters: Linux is case sensitive), or
+2. the line is a **stream** address.
 
-On an unavailable tile **OK** shows the message *The file is not available.* *Delete file* in the menu does nothing, and the
+On an unavailable tile **OK** shows the message *The file is not available.* *Delete* in the menu does nothing, and the
 slideshow and the music player skip it.
+
+### Folders in a playlist
+
+A line may also name a **folder**. It is shown as a folder tile, and in a slideshow it stands for **everything in the
+folder and below it**, the same as **PLAY** on a folder in the tile screen (see [Slideshows](Slideshows#starting-a-slideshow)):
+at the place of the line in the playlist the slideshow shows the pictures and videos of that folder, subfolders first,
+and the songs in it play as background music. A folder that is not in the cache (it was never loaded) has nothing to show;
+load it first.
 
 ## Files that are not in the cache yet
 
@@ -95,7 +103,7 @@ All of it is done in the tile screen, and changes the `.m3u` file itself.
 - A line that is listed more than once is shown once. Removing it removes all of its lines. Moving it keeps the first one.
 - Unavailable entries (lines that point to nothing) can be moved and removed in the same way.
 - If the playlist cannot be written (a read-only disk or share), a message says so and nothing changes.
-- *Delete file* in the menu deletes the **file** itself, not the line of the playlist.
+- *Delete* in the menu deletes the **file** (or folder) itself, not the line of the playlist.
 
 ## Tips
 

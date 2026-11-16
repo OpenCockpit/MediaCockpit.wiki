@@ -19,6 +19,9 @@ the same. It never looks into a file to find out what it is. A file with another
 - Files whose name starts with a dot. That includes the order file `.mediacockpit_order` of a folder.
 - Files whose name ends in `.thumbnail` or `.transformed` before the extension (the files MediaCockpit makes itself, see
   [Pictures](Pictures#files-next-to-your-pictures)), and files whose name ends in `backdrop`.
+- Files and folders on the [blacklist](Cache-and-Loading#the-blacklist): by default `*.del` (deleted folders and
+  pictures), `*.org` and `*.orig` (the backups of edited pictures) and `.@__thumb` (a NAS thumbnail folder). You can
+  add your own patterns.
 
 If a file you expect is not shown, check the extension first, then see [Troubleshooting](Troubleshooting).
 
@@ -30,7 +33,9 @@ the cache yet, and MediaCockpit does not scan at start-up (see [Cache and Loadin
 - **Pictures** and **videos** can be part of a [slideshow](Slideshows). A `.bmp` or a `.gif` is converted for the
   screen; an animated GIF shows its first picture only.
 - **Songs** are played by the [music player](Music-Player), or as background music in a slideshow.
-- A **video** is handed to Enigma2 to play. Whether it plays depends on the codecs of your box.
+- A **video** is handed to Enigma2 to play. Whether it plays depends on the codecs of your box. Videos in a codec that
+  the box cannot decode at all (MJPEG, Theora, AV1, ProRes, DV and a few old ones) are converted on the fly by `ffmpeg`,
+  see [Movies](Movies#playing-a-video).
 - Whether a **song** plays depends on the audio support of your box in the same way. Common formats such as `.mp3`,
   `.flac`, `.ogg` and `.m4a` normally work.
 - A **playlist** is read, not played; its entries are what counts. See [Playlists](Playlists).

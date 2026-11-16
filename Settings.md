@@ -33,7 +33,7 @@ skin and change with it, so the tiles always match the rest of the screen.
 | Setting | Default | Effect |
 |---|---|---|
 | *Slideshow duration* | 5 s | How often a new picture appears, 3 to 30 seconds |
-| *Slideshow animation* | Cross-dissolve | The transition, see [Slideshows](Slideshows#transitions). Also changed with **BLUE** during the slideshow |
+| *Slideshow animation* | Cross-dissolve | The transition, see [Slideshows](Slideshows#transitions). Also changed with **MENU** during the slideshow |
 | *Transition duration* | 1.2 s | How long a transition takes: 0.6, 0.9, 1.2, 1.6 or 2.0 seconds. Needs PicAniCockpit |
 | *Transition quality* | normal | *low*, *normal* or *high*. Higher looks better and needs more memory and preparation time. Needs PicAniCockpit |
 | *Ken Burns effect* | Off | Every picture slowly zooms in while it is shown. Needs PicAniCockpit |
@@ -59,6 +59,6 @@ The colour behind a picture that does not fill the screen is not a setting: it i
 
 These are remembered by MediaCockpit itself:
 
-- The **favorites**: edit them with the **BLUE** key in the tile screen.
+- The **favorites** (any folder can be one): edit them with the **BLUE** key in the tile screen.
 - The **folder you were in** when you left.
-- The **transition** that you chose with **BLUE** in the slideshow.
+- The **transition** that you chose with **MENU** in the slideshow.
