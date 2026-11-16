@@ -7,17 +7,6 @@ folder opens at once, without waiting for a disk to spin up.
 
 ![Screenshot](mdc2.jpg)
 
-The screenshots in this wiki show the German user interface. The plugin is translated into German and Italian; texts
-without a translation (the newest ones may not have an Italian one yet) and all other languages show the English text.
-
-This wiki describes the current development state, which is newer than the last release (0.19.0). New since then: the
-colours of the tiles and of the picture background come from the skin instead of settings; playlists show a line they
-cannot use as an unavailable tile and add their files to the cache themselves; more picture formats (`.bmp`, `.gif`)
-and music formats are listed; the yellow key can load a folder with its subdirectories; and the date of a video follows
-the date style of the box. Also new: the files of a folder can be put in your own order with **PREVIOUS** and **NEXT**,
-stored in a hidden file in the folder (*Manual sort*). **EXIT** goes up one folder now, only **RED** and **POWER**
-leave the plugin, and *Delete file* is in the **MENU**.
-
 ## What it does
 
 - **Tiles.** Folders, playlists, pictures (as thumbnails), videos and songs in one grid, 15 per page in the standard skin.
