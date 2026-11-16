@@ -3,9 +3,10 @@
 ## Thumbnails
 
 Every picture tile shows a thumbnail. MediaCockpit creates it when a folder is loaded into the cache (see
-[Cache and Loading](Cache-and-Loading)) and saves it next to the picture as `name.thumbnail.jpg` (with the same
-extension as the picture). It is as big as a tile, about 300 by 250 pixels. A picture without a thumbnail shows a
-picture icon instead.
+[Cache and Loading](Cache-and-Loading)) and keeps it in the cache database, not as a file next to the picture. It is
+as big as a tile, about 300 by 250 pixels. A picture without a thumbnail shows a picture icon instead. A thumbnail file
+`name.thumbnail.jpg` that an older version left next to a picture is taken into the database when the folder is
+loaded, and the file is removed.
 
 Thumbnails are made only when *Create thumbnails* is on (it is on by default). If you switch it on later, load the
 folders again.
@@ -36,12 +37,11 @@ MediaCockpit adds these files to the folders it loads:
 
 | File | What | Safe to delete? |
 |---|---|---|
-| `name.thumbnail.jpg` | The thumbnail of the tile | Yes, it is made again when the folder is loaded |
 | `name.transformed.jpg` | The rotated copy | Yes, it is made again if the EXIF data asks for it. A rotation you made by hand with **YELLOW** on a PNG is lost |
 | `.mediacockpit_order` (one for the folder) | Your own order of the files, made when you move a file, see [User Guide](User-Guide#moving-files) | Yes, but the order is lost: the folder is sorted by the *Sort* setting again once it is loaded into the cache again |
 
 MediaCockpit does not list them. Other programs on the box or on the network share see them. Deleting a picture in
-MediaCockpit (**MENU**, *Delete file*) deletes its thumbnail and its rotated copy too.
+MediaCockpit (**MENU**, *Delete file*) removes its thumbnail from the cache and deletes its rotated copy too.
 
 ## The information screen
 

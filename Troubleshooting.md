@@ -41,8 +41,9 @@ again. A picture that cannot be read (damaged file) never gets one.
 Rotate it with **YELLOW** in the picture viewer. For JPEG files this changes the EXIF orientation of the file, so it
 stays that way. Mirrored pictures are not handled.
 
-**Strange files `name.thumbnail.jpg` and `name.transformed.jpg` appear next to my pictures.**
-MediaCockpit made them; see [Pictures](Pictures#files-next-to-your-pictures).
+**Strange files `name.transformed.jpg` (or an old `name.thumbnail.jpg`) appear next to my pictures.**
+MediaCockpit made them (the thumbnails of pictures are in the cache now; an old thumbnail file is taken into it and removed
+when its folder is loaded); see [Pictures](Pictures#files-next-to-your-pictures).
 
 ## Moving files
 

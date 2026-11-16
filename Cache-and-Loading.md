@@ -19,9 +19,11 @@ The cache is a file called `mediacockpit.db`, by default in `/etc/enigma2` (see 
 the mounts of the box are known, it walks through **all your favorites and everything below them** and loads every
 file it lists.
 
-- It works one entry at a time, so the box stays responsive. That is at most about a hundred entries per second;
-  pictures take longer because the thumbnails and rotated copies are made now. A large library takes minutes.
-- Key **8** (or **MENU** and *Show load progress*) shows the progress.
+- A load is a **job**: a separate program reads the folders, at a low priority, so the box stays responsive while it
+  works. Pictures take longer than other files because the thumbnails and rotated copies are made now. A large library
+  takes minutes.
+- Key **8** (or **MENU** and *Show load progress*) shows the progress. You can close the screen, or leave MediaCockpit:
+  the load goes on. It is listed in the job list, and when you switch the box off, it waits until the load is done.
 - It is done once. The next start finds the database and starts at once.
 
 ## Later starts: no scan
@@ -45,7 +47,9 @@ outside MediaCockpit, load the folder to make the change visible. A cache that w
 new column by itself; the places show up as the folders are loaded again.
 
 While a load runs, a progress screen shows the file that is being read. Folders you load are listed again when it is
-done.
+done. If you ask for another load while one runs, it waits and starts when the first one is done. *Cancel* on the
+progress screen stops the load that runs and drops the ones that wait; what was read until then stays in the cache.
+A load that is not finished when Enigma2 restarts or the box is switched off is lost: load the folder again.
 
 Which folder **YELLOW** reloads depends on the tile under the cursor: on a **file** or on the **parent tile** (`..`) it
 is the folder you are in, on a **folder** tile it is that folder.
@@ -76,8 +80,8 @@ back when the share is mounted again, without a new scan.
 
 The cache is one file, `mediacockpit.db`, in the folder set as *Cache directory* (`/etc/enigma2` by default, which is
 on the flash memory of many boxes). It holds one row for every file, about 1.3 KB each, most of it the camera data of
-pictures: 20000 pictures need roughly 25 MB. The thumbnails are **not** in it, they are files next to the pictures (see
-[Pictures](Pictures#files-next-to-your-pictures)). One file is enough for a library of that size: a folder is found
+pictures, and a small thumbnail of every picture: 20000 pictures need roughly 25 MB for the rows plus a few KB for
+each thumbnail. One file is enough for a library of that size: a folder is found
 through an index, so opening a folder does not get slower with the number of pictures. If the flash is small, point
 *Cache directory* at a disk. The change applies after the next restart of Enigma2, and the new place starts with a full first scan.
 
